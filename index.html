@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دستیار وب</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>🌟 دستیار وب من</h1>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="جستجو در گوگل..." />
+                <button id="searchBtn">🔍 جستجو</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Quick Access Section -->
+            <section class="quick-access">
+                <div class="section-header">
+                    <h2>⚡ دسترسی سریع</h2>
+                    <button id="addLinkBtn" class="btn-add">+ افزودن لینک</button>
+                </div>
+                <div id="quickAccessLinks" class="links-grid"></div>
+            </section>
+
+            <!-- Calendar and Notes Container -->
+            <div class="calendar-notes-container">
+                
+                <!-- Calendar Section -->
+                <section class="calendar-section">
+                    <h2>📅 تقویم میلادی</h2>
+                    <div class="calendar-controls">
+                        <button id="prevMonth" class="btn-nav">◀</button>
+                        <h3 id="currentMonth"></h3>
+                        <button id="nextMonth" class="btn-nav">▶</button>
+                        <button id="todayBtn" class="btn-today">امروز</button>
+			<button id="toggleCalendar" class="btn-toggle">🌙 شمسی</button>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="weekday">Sun</div>
+                        <div class="weekday">Mon</div>
+                        <div class="weekday">Tue</div>
+                        <div class="weekday">Wed</div>
+                        <div class="weekday">Thu</div>
+                        <div class="weekday">Fri</div>
+                        <div class="weekday">Sat</div>
+                        <div id="calendarDays"></div>
+                    </div>
+                </section>
+
+                <!-- Notes Section -->
+                <section class="notes-section">
+                    <h2>📝 یادداشت‌های عمومی</h2>
+                    <div class="add-note-form">
+                        <input type="text" id="noteTitle" placeholder="عنوان یادداشت..." />
+                        <textarea id="noteContent" placeholder="متن یادداشت..."></textarea>
+                        <button id="addNoteBtn" class="btn-add">+ افزودن یادداشت</button>
+                    </div>
+                    <div id="notesList" class="notes-list"></div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 دستیار وب | ساخته شده با ❤️</p>
+        </div>
+    </footer>
+
+    <!-- Modal for adding quick access link -->
+    <div id="linkModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>افزودن لینک جدید</h3>
+            <input type="text" id="linkTitle" placeholder="عنوان (مثال: یوتیوب)" />
+            <input type="url" id="linkUrl" placeholder="آدرس (مثال: https://youtube.com)" />
+            <input type="text" id="linkIcon" placeholder="آیکن (مثال: 🎥)" />
+            <button id="saveLinkBtn" class="btn-add">ذخیره</button>
+        </div>
+    </div>
+
+    <!-- Modal for date notes -->
+    <div id="dateNoteModal" class="modal">
+        <div class="modal-content">
+            <span class="close-date">&times;</span>
+            <h3 id="selectedDateTitle"></h3>
+            <div class="add-note-form">
+                <input type="text" id="dateNoteTitle" placeholder="عنوان یادداشت..." />
+                <textarea id="dateNoteContent" placeholder="متن یادداشت..."></textarea>
+                <button id="addDateNoteBtn" class="btn-add">+ افزودن</button>
+            </div>
+            <div id="dateNotesList" class="notes-list"></div>
+        </div>
+    </div>
+
+    <!-- Modal for editing note -->
+    <div id="editNoteModal" class="modal">
+        <div class="modal-content">
+            <span class="close-edit">&times;</span>
+            <h3>ویرایش یادداشت</h3>
+            <input type="text" id="editNoteTitle" placeholder="عنوان یادداشت..." />
+            <textarea id="editNoteContent" placeholder="متن یادداشت..."></textarea>
+            <button id="saveEditBtn" class="btn-add">ذخیره تغییرات</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
